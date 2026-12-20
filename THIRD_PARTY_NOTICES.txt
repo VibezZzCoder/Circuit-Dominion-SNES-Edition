@@ -1,0 +1,71 @@
+THIRD-PARTY NOTICES
+===================
+
+Circuit Dominion - SNES Edition contains the third-party components listed
+here. Everything not listed here is this project's own work; see NOTICE.md.
+
+
+1. PVSnesLib 4.5.0
+   Copyright (C) 2012-2024 Alekmaul
+   https://github.com/alekmaul/pvsneslib
+
+   The game was compiled and linked with PVSnesLib, so the ROM contains
+   PVSnesLib runtime code: its startup code, its library routines and its
+   SPC700 sound driver (item 2).
+
+   PVSnesLib is distributed under the zlib licence, reproduced in full below
+   as the toolchain ships it (pvsneslib/pvsneslib_license.txt). The PVSnesLib
+   toolkit and its source code are not redistributed in this package.
+
+     --------------------------------------------------------------------
+       Copyright (C) 2012-2024
+        Alekmaul
+
+       This software is provided 'as-is', without any express or implied
+       warranty.  In no event will the authors be held liable for any
+       damages arising from the use of this software.
+
+       Permission is granted to anyone to use this software for any
+       purpose, including commercial applications, and to alter it and
+       redistribute it freely, subject to the following restrictions:
+
+       1. The origin of this software must not be misrepresented; you
+          must not claim that you wrote the original software. If you use
+          this software in a product, an acknowledgment in the product
+          documentation would be appreciated but is not required.
+       2. Altered source versions must be plainly marked as such, and
+          must not be misrepresented as being the original software.
+       3. This notice may not be removed or altered from any source
+          distribution.
+     --------------------------------------------------------------------
+
+
+2. SNESMod sound driver (ALTERED)
+   SNESMod by Mukunda Johnson, http://snes.mukunda.com/
+   as ported to and distributed with PVSnesLib 4.5.0
+
+   The SPC700 music and sound-effect driver inside PVSnesLib, and therefore
+   inside this ROM, is PVSnesLib's port of SNESMod, with debugging help
+   credited by PVSnesLib to KungFuFurby. It reaches this package as part of
+   PVSnesLib and under the zlib licence in item 1.
+
+   Alteration notice. The SNESMod sound driver in this ROM is altered by this
+   project: after the link, the project's tool tools/audio/patch_snesmod.py
+   modifies 95 bytes of the driver at 13
+   places, so that music uses six voices and two voices are kept for sound
+   effects, notes are keyed on together, the key-off pulse is longer, the
+   unused volume, fade and sample-size commands are removed, and the echo
+   start-up wait is corrected. The pristine driver blob
+   (PVSnesLib 4.5.0) has SHA-256
+   d0221a0965a8562bfc8e36e2f02c2e2c3a3b17d99dce07b563c34fd4bdf4a265.
+   The altered driver blob in this ROM has SHA-256
+   26fc3f25792bf0a22664af8040cc11e3de0cea38e2ffceb086ff663b4e34eddf.
+   This altered driver is not misrepresented as the original software: it is
+   marked here as altered, and the original authors' zlib notice above is
+   kept unchanged.
+
+
+Build tools that are NOT redistributed in this package, and whose licences
+therefore do not travel with it: the 816-tcc compiler, the WLA-DX assembler
+and linker, smconv and the other PVSnesLib (devkitsnes) tools, and the Python
+and Node tools in the project's development tree.
